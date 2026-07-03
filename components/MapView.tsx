@@ -54,7 +54,7 @@ export default function MapView({ issues, onMapClickAdd }: MapViewProps) {
         ))}
       </div>
 
-      <MapContainer center={[19.060, 72.827]} zoom={15} zoomControl={false} className="w-full h-full z-0">
+      <MapContainer center={[19.060, 72.827]} zoom={15} zoomControl={false} className="w-full h-full z-0 cursor-crosshair">
         <TileLayer url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" />
         <MapClickHandler onMapClick={(lat, lng) => onMapClickAdd({ lat, lng })} />
 
@@ -79,6 +79,11 @@ export default function MapView({ issues, onMapClickAdd }: MapViewProps) {
           ))}
         </MarkerClusterGroup>
       </MapContainer>
+
+      {/* Floating Interaction Hint */}
+      <div className="absolute bottom-6 md:bottom-4 left-1/2 -translate-x-1/2 z-[400] bg-slate-900/90 text-white px-5 py-2.5 rounded-full text-xs font-bold shadow-xl pointer-events-none backdrop-blur-sm whitespace-nowrap animate-pulse border border-slate-700">
+        Tap anywhere on the map to drop a pin
+      </div>
     </div>
   );
 }

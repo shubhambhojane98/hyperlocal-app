@@ -138,7 +138,7 @@ export default function PinDetailModal({ pin, onClose }: PinDetailModalProps) {
 
           {pin.type === "event" ? (
             <a 
-              href="https://in.bookmyshow.com/"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-black flex items-center justify-center gap-2 shadow-lg shadow-rose-600/20 transition-all"
